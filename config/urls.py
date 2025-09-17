@@ -21,6 +21,8 @@ from django.http import HttpResponse, Http404
 from django.urls import path
 from django.shortcuts import render
 
+from bookmark import views
+
 movie_list = [
     {'title': '귀멸의 칼날', 'director': '탄지로'},
     {'title': '미션 임파서블', 'director': '몰루'},
@@ -79,11 +81,13 @@ def gugu(request, num):
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', index),
-    path('book_list/', book_list),
-    path('book_list/<int:num>/', book),
-    path('language/<str:lang>/', language),
-    path('movie/', movies),
-    path('movie/<int:index>/', movie_detail),
-    path('gugu/<int:num>/', gugu),
+    # path('', index),
+    # path('book_list/', book_list),
+    # path('book_list/<int:num>/', book),
+    # path('language/<str:lang>/', language),
+    # path('movie/', movies),
+    # path('movie/<int:index>/', movie_detail),
+    # path('gugu/<int:num>/', gugu),
+    path('bookmark/', views.bookmark_list),
+    path('bookmark/<int:pk>/', views.bookmark_detail),
 ]
